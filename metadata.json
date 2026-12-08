@@ -1,0 +1,8 @@
+{
+  "name": "Folio — Free Online Invoice Builder",
+  "description": "Create, customize, and export print-ready invoices with your logo, saved clients, tax calculations, and payment details — completely free.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

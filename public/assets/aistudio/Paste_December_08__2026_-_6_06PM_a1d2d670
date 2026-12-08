@@ -1,0 +1,272 @@
+Product requirements: a free repeat-customer invoicing app for SA small businesses
+What the app needs for v1, the South African compliance rules it must follow, how it compares with the free and paid tools already on the market, and a suggested roadmap. Based on research as of 8 Dec 2026.
+On this page
+Executive summary and positioning
+Target users and personas
+Must-have features for v1
+SA compliance requirements
+Invoice template field checklists
+Nice-to-haves (v2)
+Things to avoid
+Competitor comparison
+Pricing and monetisation
+Distribution and launch plan
+Risks and mitigations
+Suggested roadmap
+Open questions
+Caveats and unverified items
+Sources
+Executive summary and positioning
+Core pitch
+Free repeat-customer invoicing: save a client once, re-bill in one tap, send on WhatsApp. No ads, no card, no sign-up, works offline, and gets the VAT and non-VAT rules right.
+Making one invoice is easy, and free tools already do it. The gap is the repeat work: saved clients, reusing last month's invoice, and reminders. On most South African apps those features sit behind a paid plan. The exception is Zoho Invoice, which includes recurring invoices for free. That makes Zoho the benchmark to beat on simplicity and local feel, not on price.
+
+| Finding                              | Evidence                                                                                                                                                                                             |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Late payment is a real burden        | Xero 2026 (427 SA small businesses): 62% had cash-flow problems, 42% struggle with late payments, and 46% of those spend up to 4 hours a week chasing                                                |
+| People struggle to track invoices    | Visa Pay and Get Paid 2026 (271 SA SMEs): 27% struggle to track outstanding invoices; 81% find all-in-one tools appealing but 41% use one                                                            |
+| Phone-first, often informal          | FinScope MSME 2024: 56% of MSMEs informal; 90% use a cellphone, 35% a computer                                                                                                                       |
+| WhatsApp and EFT dominate            | Standard Bank 2025: 74% of township SMEs use WhatsApp as their main marketing tool. Peach/World Wide Worx 2025: 90.3% of retailers selling on WhatsApp collect by EFT invoice, 16.7% by payment link |
+| More businesses will be non-VAT      | Compulsory VAT registration rose from R1m to R2.3m on 1 April 2026; voluntary from R50,000 to R120,000                                                                                               |
+| Load shedding is not a selling point | 567 consecutive days without load shedding as of 4 Dec 2026. Offline still matters for data cost and signal                                                                                          |
+
+Recommendations in this report are mine and are labelled as such. Everything else is sourced; see Sources at the end.
+Target users and personas
+Personas are my synthesis of the survey evidence above, not a segmentation from a single study.
+
+| Persona                                             | Typical needs                                                                                | Pain                                                          | What wins them                                                            |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Sole trader (cleaner, handyman, tutor)              | Monthly or weekly billing of the same households or clients; EFT details                     | Retyping the same invoice; forgetting who paid                | One-tap 'bill as last time' and a paid/unpaid list                        |
+| Freelancer (designer, developer, writer)            | Quotes, retainers, sometimes USD clients, polished PDF                                       | Chasing late payments; looking professional                   | Quote to invoice, reminder text, rand equivalent for USD                  |
+| Informal or WhatsApp seller (township, side hustle) | Send an invoice with EFT instructions in WhatsApp; often unregistered and not VAT-registered | Data cost, low digital skills, fear of tax complexity         | No sign-up, offline, WhatsApp share, never shows 'tax invoice' by mistake |
+| VAT-registered small business (under or over R2.3m) | Valid full or abridged tax invoices, sequential numbering, 5-year records                    | Invalid invoices cost the client their input VAT claim; admin | Correct fields automatically, gapless numbers, export for the accountant  |
+
+Must-have features for v1
+Each feature lists what it does, why it matters, and how to test it is done. Priority within v1: M1 to M6 are the core loop, M7 to M10 support it.
+M1. Client book with default line items
+Description: save client name, contact, address, VAT number if any, and a default set of line items (for example 'Monthly retainer R2,500').
+Why: repeat customers are the app's angle. Competitor free tiers cap clients (Rebill 5, Invoice Ninja 5, Platybooks 3) or put client management behind Pro (KwikInvoice R79).
+Acceptance: a saved client can be selected in one tap; a new invoice from that client pre-fills details and default items; no limit on clients in the free app.
+M2. Duplicate last invoice and recurring schedule
+Description: 'Duplicate last invoice' for a client; optional weekly or monthly schedule that creates a draft and notifies the user to review and send.
+Why: Zoho Invoice offers free recurring invoices; Rebill, payPod, INV24 and Illumi put recurring behind paid tiers (R20 to R159 a month); Yoco Invoices says 'not yet'.
+Acceptance: creating this month's invoice for a repeat client takes at most 3 taps from the client list; a scheduled draft keeps the next number in sequence and is never sent automatically.
+M3. VAT mode and non-VAT mode
+Description: one onboarding choice: 'Are you registered for VAT?' Non-VAT mode labels documents 'Invoice' and hides VAT lines. VAT mode labels them 'Tax Invoice' and applies the full or abridged rules.
+Why: non-VAT businesses may not charge VAT or issue a tax invoice. The threshold increase to R2.3m means more small businesses will be non-VAT.
+Acceptance: in non-VAT mode there is no way to add VAT or print the words 'tax invoice'; switching modes later is possible with a warning and does not alter issued invoices.
+M4. EFT banking details and payment reference
+Description: a saved banking block (bank, account holder, account number, branch code) and a reference defaulting to the invoice number.
+Why: 90.3% of retailers selling on WhatsApp collect via an invoice with EFT instructions (Peach 2025, retailers only). Over half of township SMEs prefer EFT for bigger transactions (Standard Bank 2025).
+Acceptance: banking details are entered once and appear on every invoice; the reference is shown next to them; details can be copied by the client from the PDF.
+M5. PDF and WhatsApp share
+Description: generate a clean PDF and pass it to the Android share sheet, so the user sends it from their own WhatsApp, email or other app with a short pre-written message (amount, due date, reference).
+Why: WhatsApp is the main channel for township SMEs (74%). Android had about 81% of SA mobile web traffic in Sept 2026. The share sheet is free, while sending from a business number costs money (Rebill charges R0.30 per WhatsApp message after 20 free).
+Acceptance: PDF plus message reaches the share sheet in one tap; works without internet; PDF file size small enough to send over mobile data (target under 300 KB, to confirm in testing).
+M6. Paid/unpaid status, overdue list and reminder text
+Description: mark invoices paid (full or partial), filter unpaid and overdue, and generate a polite reminder message to share.
+Why: 42% of SA small businesses struggle with late payments and many spend hours a week chasing (Xero 2026); 27% struggle to track outstanding invoices (Visa 2026).
+Acceptance: the home screen shows total outstanding and overdue count; reminders are drafted but only sent when the user taps send.
+M7. Gapless invoice numbering
+Description: automatic sequential numbers with a configurable prefix and starting number.
+Why: a tax invoice needs an individual serialised number (VAT Act s20).
+Acceptance: numbers never repeat; deleting a draft does not reuse an issued number; issued invoices are voided, not deleted.
+M8. Offline-first, no sign-up
+Description: all features work offline; data stored on the device; no account needed.
+Why: 90% of MSMEs use a cellphone but only 51% have internet access (FinScope 2024). Data is costly (cheapest 30-day data about R30 a GB in Nov 2026). Keeping data on the phone avoids most POPIA operator duties.
+Acceptance: airplane mode does not block creating, saving or sharing a PDF; first invoice possible within 2 minutes of install.
+M9. Records, backup and export
+Description: export all invoices as PDF bundle and CSV; backup and restore to a file the user chooses (phone storage, Google Drive, etc.).
+Why: SARS requires records to be kept for 5 years (Tax Administration Act s29). Device-only data is lost if the phone is lost.
+Acceptance: a backup restores clients, invoices and numbering on a new phone; the app reminds the user if no backup has been made in 30 days.
+M10. Business profile and branding basics
+Description: business or trading name, address, contact details, VAT number (VAT mode), logo.
+Why: a tax invoice must show the supplier's name, address and VAT number.
+Acceptance: in VAT mode the app warns before issuing if supplier name, address or VAT number is missing.
+SA compliance requirements
+
+| Rule                   | What it means for the app                                                                                                                      | Source                      |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| VAT thresholds         | Compulsory over R2.3m taxable supplies a year; voluntary from R120,000 (from 1 April 2026). The app should not decide this for users; it asks. | SARS Budget 2026 FAQ        |
+| VAT rate               | 15% standard rate; support zero-rated lines                                                                                                    | SARS / Tidybill guide       |
+| Non-VAT businesses     | Must not charge VAT or title a document 'tax invoice'. Use 'Invoice'.                                                                          | VAT Act; Tidybill guide     |
+| 21-day issue           | A vendor must issue a tax invoice within 21 days of the supply. Show a hint on drafts older than that.                                         | VAT Act s20(1)              |
+| Currency               | Tax invoices are in rand, except supplies charged with tax under s11 (e.g. exports)                                                            | VAT Act s20(4)              |
+| One invoice per supply | Not lawful to issue more than one tax invoice per supply; copies must be marked 'copy'                                                         | VAT Act s20(1)              |
+| Serial number          | Individual serialised number required. SARS checklist lists it for abridged invoices too; a third-party guide says otherwise.                  | VAT Act s20; SARS checklist |
+| Record keeping         | Keep invoices 5 years (TAA s29). Electronic records allowed if accessible; SARS storage-location rule to verify.                               | SARS record keeping         |
+| POPIA                  | If no cloud, data stays on the device. If cloud sync is added later, you become an operator and need safeguards and breach notification.       | POPIA; Provara guide        |
+| E-invoicing ahead      | SARS VAT Modernisation consultation (17 Aug 2026) proposes e-invoicing; no start dates. Keep data structured so exports are easy.              | SARS VAT Modernisation      |
+
+Full vs abridged tax invoice checklist (VAT mode only)
+Applies to VAT vendors. The R5,000 test is on the VAT-inclusive amount.
+
+| Field                                           | Full (over R5,000)    | Abridged (R50 to R5,000)                             |
+| ----------------------------------------------- | --------------------- | ---------------------------------------------------- |
+| Words 'Tax Invoice', 'VAT Invoice' or 'Invoice' | Required              | Required                                             |
+| Supplier name, address, VAT number              | Required              | Required                                             |
+| Serial number                                   | Required              | Required (per SARS checklist)                        |
+| Date of issue                                   | Required              | Required                                             |
+| Recipient name and address                      | Required              | Not required                                         |
+| Recipient VAT number (if recipient is a vendor) | Required              | Not required                                         |
+| Description of goods or services                | Required              | Required                                             |
+| Quantity or volume                              | Required              | Not required                                         |
+| Value, VAT amount and total                     | Required              | Required, or a statement that it includes VAT at 15% |
+| Under R50                                       | No tax invoice needed | No tax invoice needed                                |
+
+Recommendation: always produce the full set of fields when the details exist. It is valid in both bands and avoids switching logic bugs. Apply abridged-only layouts only if screen space demands it.
+Invoice template field checklists
+VAT-registered invoice ('Tax Invoice')
+
+| Field                                                   | Notes                                                   |
+| ------------------------------------------------------- | ------------------------------------------------------- |
+| Title: 'Tax Invoice'                                    | Prominent; never on a non-VAT invoice                   |
+| Supplier name, address, VAT number                      | From business profile                                   |
+| Invoice number                                          | Sequential                                              |
+| Invoice date and due date                               | Due date is good practice, not a s20 field              |
+| Client name and address                                 | Always include for repeat clients; required over R5,000 |
+| Client VAT number                                       | If the client is a vendor                               |
+| Line items: description, quantity, unit price excl. VAT | Mark second-hand goods where applicable                 |
+| Subtotal excl. VAT, VAT at 15%, total incl. VAT         | Or 'includes VAT at 15%' for abridged                   |
+| Banking details and payment reference                   | Reference = invoice number                              |
+| Payment terms / notes                                   | Optional                                                |
+
+Non-VAT invoice ('Invoice')
+
+| Field                                      | Notes                                         |
+| ------------------------------------------ | --------------------------------------------- |
+| Title: 'Invoice'                           | No 'tax invoice', no VAT number, no VAT lines |
+| Business or trading name, address, contact | Sole proprietor may use own name              |
+| Invoice number and date                    | Sequential numbering still helps tracking     |
+| Due date                                   | Optional                                      |
+| Client name and contact                    | From client book                              |
+| Line items: description, quantity, price   | No VAT split                                  |
+| Total                                      | Single total                                  |
+| Banking details and payment reference      | Reference = invoice number                    |
+| Notes                                      | Optional                                      |
+
+Nice-to-haves (v2)
+
+| Feature                             | Why                                         | Notes                                                          |
+| ----------------------------------- | ------------------------------------------- | -------------------------------------------------------------- |
+| Quote to invoice                    | Trades and freelancers quote first          | Convert with one tap, keep numbering separate                  |
+| Client statements                   | Repeat clients with several unpaid invoices | Paid feature on Rebill Premium and payPod Premium              |
+| Receipts                            | Proof of payment for clients                | Mark 'receipt', never 'tax invoice' for non-VAT                |
+| Paste-in payment link               | Card or PayShap payers                      | User pastes their own Yoco, PayFast, Ozow link; no integration |
+| Multi-currency with rand equivalent | Freelancers paid in USD                     | Secondary sources only; confirm with bank rules                |
+| Credit notes                        | Corrections for VAT vendors (s21)           | Later                                                          |
+| Scheduled reminder notifications    | Nudge the user, not the client              | Local notifications                                            |
+| Multiple businesses                 | Side hustles                                | Later                                                          |
+| Optional cloud backup/sync          | Multi-device and safety                     | Adds POPIA and storage-location duties                         |
+
+Things to avoid
+Ads, trackers, or a sign-up wall before the first invoice.
+Full accounting, payroll, bank feeds: heavy, and Sage, Xero and QuickBooks own that space.
+Direct payment-gateway integrations at launch (onboarding, fees, support load).
+WhatsApp Business API sending (per-message cost).
+Auto-sending invoices or reminders without the user tapping send.
+Claims of 'SARS compliant' or 'SARS approved' beyond the invoice fields.
+Showing VAT or 'tax invoice' to non-VAT users.
+Pitching offline as a load-shedding fix: 567 days without load shedding.
+Copying third-party invoice guides on serial numbers without checking SARS.
+Competitor comparison
+Published prices as of Oct to Dec 2026. Many comparison pages are written by competitors (Rebill, Illumi, Platybooks, ZELF).
+
+| Tool                  | Price                                        | Free tier                                       | Recurring         | SA fit                                                        |
+| --------------------- | -------------------------------------------- | ----------------------------------------------- | ----------------- | ------------------------------------------------------------- |
+| Zoho Invoice          | R0                                           | 500 invoices/yr, 2 users, Zoho branding         | Free              | Rand, tax invoices, apps; gateways not local (per Rebill)     |
+| Zoho Books            | R0; paid from R82.50 ex-VAT                  | Free while revenue under R1m, 1,000 invoices/yr | Free              | VAT tracking from Standard                                    |
+| payPod                | R0; Premium R159                             | Unlimited invoices, one user                    | Premium           | WhatsApp share                                                |
+| INV24                 | R0; Premium R149                             | Free                                            | Premium           | Not stated                                                    |
+| Rebill                | R0; Premium R99                              | 10 invoices, 5 clients/month                    | Premium           | WhatsApp from business number, local gateways, VAT on Premium |
+| KwikInvoice (Android) | R0; Pro R79                                  | 5 invoices/month                                | Not stated        | Offline, VAT, WhatsApp share; clients on Pro                  |
+| Invo                  | R0; R99; Business R249                       | 5 invoices/month                                | Business          | Payment links                                                 |
+| Illumi                | R0; Pro R20                                  | Unlimited                                       | Pro               | ZAR default; drafts start without VAT                         |
+| Platybooks            | R0; then R199+                               | 3 clients, 5 docs/month                         | Higher tiers      | Paystack                                                      |
+| Yoco Invoices         | Free to send; card fee 2.95% + R2            | Unlimited                                       | No ('not yet')    | Link/QR, VAT number                                           |
+| Invoice Ninja         | US$0; Pro US$14                              | 5 clients                                       | Free              | PayFast supported; USD                                        |
+| Sage Accounting       | R270 / R490 incl. VAT                        | 30-day trial                                    | Not checked       | Established, accountant-friendly                              |
+| Xero                  | R485 / R857 / R1,195 incl. VAT               | 30-day trial; Starter 20 invoices               | Not checked       | Starter cap                                                   |
+| QuickBooks Online     | R322 / R508 / R708 / R1,144 (aggregators)    | 30-day trial                                    | Essentials and up | Still sold in SA; Desktop discontinued                        |
+| Invoice Simple        | From R149.99/month on SA App Store (snippet) | 14-day trial                                    | All plans         | Dollar-based, weak local fit                                  |
+
+Wave no longer lets users outside the US and Canada send invoices or reminders.
+QuickBooks Online did not exit SA; only QuickBooks Desktop was discontinued in SA (around mid-2021).
+Invoice2go is still sold with USD pricing; FreshBooks is USD-priced and its SA payment support is unconfirmed; Zervant is becoming Shine in EU markets; Bizzy not found.
+Word, Excel, Google Docs and Canva templates are free but have manual numbering, no tracking, and no guard against non-VAT users writing 'tax invoice'.
+Pricing and monetisation
+Recommendation: free forever for the core repeat-customer loop, because Zoho already gives recurring invoices away and the audience is price-sensitive (16% of non-users of integrated tools say they are too expensive, Visa 2026).
+
+| Option                                                                    | Pros                                     | Cons                       |
+| ------------------------------------------------------------------------- | ---------------------------------------- | -------------------------- |
+| Free, no monetisation                                                     | Trust, word of mouth, simple POPIA story | No revenue                 |
+| Free core + optional paid extras (cloud backup, multi-device, statements) | Paid extras cost little to justify       | Needs a server and support |
+| One-off unlock (e.g. branding)                                            | No subscription resentment               | Low revenue                |
+| Donation / tip jar                                                        | Keeps it free                            | Low uptake likely          |
+
+Paid invoicing tiers in the market sit at roughly R20 to R99 a month (Illumi R20, KwikInvoice R79, Rebill and Invo R99), and accounting suites at R270 to R1,195. No willingness-to-pay survey was found, so these are price points, not demand evidence.
+Distribution and launch plan
+1
+Validate with real users
+Test the clickable flow with Joey's sister and 5 to 10 sole traders or WhatsApp sellers; watch how they re-bill a repeat client.
+2
+Closed test on Google Play
+Android first (about 81% of SA mobile web traffic). Check offline and share-sheet behaviour on low-end phones.
+3
+Play Store listing
+Keywords: 'invoice maker', 'tax invoice South Africa', 'recurring invoice', 'WhatsApp invoice'. Lead with free, no ads, no sign-up.
+4
+Community launch
+SA small-business and freelancer Facebook groups, r/southafrica and r/PersonalFinanceZA threads, WhatsApp word of mouth.
+5
+Accountants and bookkeepers
+Xero 2026: 77% of small businesses call their accountant or bookkeeper their most trusted advisor.
+6
+SEO content
+Guides on 'Do I need a tax invoice?' and the R2.3m threshold, linking to the app.
+Risks and mitigations
+
+| Risk                                               | Mitigation                                                                         |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Crowded market; Zoho gives recurring away free     | Compete on simplicity, offline, WhatsApp and no sign-up, focused on repeat clients |
+| Wrong VAT output makes a client's input claim fail | VAT/non-VAT mode, required-field warnings, test against SARS checklist             |
+| Data loss on device-only storage                   | Backup reminders, export, easy restore                                             |
+| Trust in a free app from an unknown developer      | Clear privacy statement: no ads, no tracking, data stays on phone                  |
+| Future SARS e-invoicing                            | Structured data and CSV/JSON export; watch SARS announcements                      |
+| POPIA if cloud is added                            | Keep v1 local; add operator terms only with cloud sync                             |
+| Scope creep into accounting                        | Stay invoicing-only through v2                                                     |
+
+Suggested roadmap
+
+| Phase | Scope                                                                                                                                                                                         |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| v1    | M1 client book, M2 duplicate/recurring drafts, M3 VAT modes, M4 EFT block, M5 PDF + WhatsApp share, M6 status and reminders, M7 numbering, M8 offline, M9 backup/export, M10 business profile |
+| v2    | Quotes to invoice, statements, receipts, paste-in payment link, USD with rand equivalent, reminder notifications                                                                              |
+| Later | Credit notes, multiple businesses, optional cloud sync (with POPIA work), e-invoicing readiness if SARS sets dates, iOS or web                                                                |
+
+Open questions
+1.
+Native Android (Kotlin/Compose, like BrightCue) or a web/PWA that installs on Android?
+2.
+Should recurring create drafts with a notification, or only offer 'duplicate last invoice'?
+3.
+Will the app name be final, and is the domain free?
+4.
+Is any monetisation wanted, and would cloud backup be acceptable given POPIA?
+5.
+Which accountant or bookkeeper could review the tax invoice template?
+6.
+Does the repeat flow need partial payments and deposits in v1?
+Caveats and unverified items
+Not legal or tax advice
+Compliance notes summarise public SARS and legislation sources as of 8 Dec 2026. Confirm with SARS or a qualified accountant before relying on them.
+SARS electronic-record storage-location rule was read from search summaries; verify before adding cloud sync.
+The statement that charging VAT while unregistered is an offence (s58) is from secondary sources; s58 itself was not opened.
+Serial-number requirement for abridged invoices: the SARS checklist includes it; Tidybill's guide says not required.
+QuickBooks SA prices come from aggregators; Intuit's page did not show prices.
+Invoice Simple rand prices come from a search snippet; FreshBooks, Invoice2go and Zapper/SnapScan fees not confirmed; Bizzy not found.
+Zoho gateway and WhatsApp claims come from Rebill, a competitor.
+The Peach 90.3% EFT figure is from online retailers, not sole traders.
+FinScope record-keeping split (about 42% manual vs 26% computerised) has hard-to-read chart labels.
+No 2025–26 survey from FinMark, SEDA or SBI was found; no willingness-to-pay data.
+Joey's own invoicing tool is not on GitHub yet and was not reviewed.
